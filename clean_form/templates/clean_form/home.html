@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background-color: #f4f4f4;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Enter Your Details</h2>
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- yaha pr agar form.asp lga denge to errors ko yaha loops\\lga kr hr 
+        field ya har input pr errors ni karwana parega individually. -->
+        <!-- #ye tb use krege jab custom error generate krna ho -->
+        
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required> 
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" >
+
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" name="phone" >
+
+        <button type="submit">Click Here to Send OTP</button>
+    </form>
+</div>
+
+</body>
+</html>
